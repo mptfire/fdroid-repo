@@ -1,0 +1,23 @@
+Categories:
+  - System
+  - Security
+License: GPL-3.0-only
+AuthorName: mptfire
+SourceCode: https://github.com/mptfire/woof-woof
+IssueTracker: https://github.com/mptfire/woof-woof/issues
+Name: Woof Woof Offline — The App Checker
+Summary: 100% offline Android app security checker, 4-pillar auditor & APK verifier.
+Description: |
+  Woof Woof Offline is a 100% offline, GPL-3.0-only Android app security checker
+  with zero INTERNET permission, zero ads, and zero Google Play Services.
+
+  Features:
+  * Deterministic 4-pillar WOOF AUDIT GRADE (Hardening /30, Exposure /25, Privacy /25, Hygiene /20)
+  * Weekly 8-slot local posture trend chart
+  * Per-app deep inspection (APK SHA-256, signing cert SHA-256, v1/v2/v3 detection, offline DEX tracker signatures)
+  * Smart offline app grouping & portable JSON stack export/import
+  * Terminal-style local change log (installs, updates, downgrades, permission & cert changes)
+  * Local exports (CSV, TXT, JSON, HTML, PDF), APK extraction & icon saving
+  * Offline system package reference guide
+  * Optional FLAG_SECURE screenshot blocking & App Lock
+AutoName: Woof Woof Offline

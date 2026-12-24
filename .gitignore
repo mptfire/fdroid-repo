@@ -1,0 +1,12 @@
+*.p12
+*.jks
+*.keystore
+*.pass
+*.key
+fdroid/config.yml
+fdroid/repo/
+fdroid/archive/
+fdroid/unsigned/
+fdroid/tmp/
+fdroid/stats/
+_site/
