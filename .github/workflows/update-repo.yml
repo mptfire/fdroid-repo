@@ -43,34 +43,46 @@ jobs:
           sudo apt-get install -y -qq apksigner aapt imagemagick
           pip install --quiet fdroidserver
 
-      - name: Fetch latest Woof Woof APK & icon
+      - name: Fetch latest APKs & icons (Woof Woof + Fire Wisp)
         run: |
-          mkdir -p fdroid/repo fdroid/metadata/de.mptfire.woofwoof.foss/en-US
+          mkdir -p fdroid/repo \
+            fdroid/metadata/de.mptfire.woofwoof.foss/en-US \
+            fdroid/metadata/de.rtard.wisp/en-US
           python3 - <<'PY'
           import urllib.request, json, os
-          url = "https://api.github.com/repos/mptfire/woof-woof/releases"
-          with urllib.request.urlopen(url) as r:
-              releases = json.load(r)
-          count = 0
-          for rel in releases:
-              if rel.get("draft") or rel.get("prerelease"):
-                  continue
-              for asset in rel.get("assets", []):
-                  name = asset["name"]
-                  if name.startswith("woof-woof-offline-") and name.endswith(".apk"):
-                      dest = os.path.join("fdroid", "repo", name)
-                      print("Downloading", name)
-                      urllib.request.urlretrieve(asset["browser_download_url"], dest)
-                      count += 1
-              if count >= 3:
-                  break
-          assert count > 0, "No woof-woof-offline-*.apk release assets found!"
+
+          def fetch_apks(repo, prefix, max_rels=2):
+              url = f"https://api.github.com/repos/{repo}/releases"
+              with urllib.request.urlopen(url) as r:
+                  releases = json.load(r)
+              found = 0
+              for rel in releases:
+                  if rel.get("draft") or rel.get("prerelease"):
+                      continue
+                  hit = False
+                  for asset in rel.get("assets", []):
+                      name = asset["name"]
+                      if name.startswith(prefix) and name.endswith(".apk"):
+                          dest = os.path.join("fdroid", "repo", name)
+                          print(f"[{repo}] Downloading {name}")
+                          urllib.request.urlretrieve(asset["browser_download_url"], dest)
+                          hit = True
+                  if hit:
+                      found += 1
+                  if found >= max_rels:
+                      break
+              assert found > 0, f"No {prefix}*.apk assets found in {repo}!"
+
+          fetch_apks("mptfire/woof-woof", "woof-woof-offline-", max_rels=2)
+          fetch_apks("mptfire/wisp", "wisp-", max_rels=2)
           PY
           curl -fsSL https://raw.githubusercontent.com/mptfire/woof-woof/main/fastlane/metadata/android/en-US/images/icon.png \
             -o fdroid/metadata/de.mptfire.woofwoof.foss/en-US/icon.png
           curl -fsSL https://raw.githubusercontent.com/mptfire/woof-woof/main/fastlane/metadata/android/en-US/images/featureGraphic.png \
             -o fdroid/metadata/de.mptfire.woofwoof.foss/en-US/featureGraphic.png
           cp fdroid/metadata/de.mptfire.woofwoof.foss/en-US/icon.png fdroid/repo/icon.png
+          curl -fsSL https://raw.githubusercontent.com/mptfire/wisp/v1.3.16/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png \
+            -o fdroid/metadata/de.rtard.wisp/en-US/icon.png || true
 
       - name: Decode signing keystore & write config.yml
         env:
@@ -132,7 +144,11 @@ jobs:
             <div class="box">
               <div><span class="tag">[ ZERO INTERNET ]</span><span class="tag">[ GPL-3.0 ]</span><span class="tag">[ SELF-HOSTED F-DROID ]</span></div>
               <h1>&gt; WOOF WOOF F-DROID REPO</h1>
-              <p>Add this repository in F-Droid, Droid-ify, or Neo Store to install and auto-update <strong>Woof Woof Offline — The App Checker</strong> (<code>de.mptfire.woofwoof.foss</code>).</p>
+              <p>Add this repository in F-Droid, Droid-ify, or Neo Store to install and auto-update apps by <strong>mptfire</strong>:</p>
+              <div class="soft">
+                &bull; <strong>Woof Woof Offline</strong> (<code>de.mptfire.woofwoof.foss</code>) — offline app security checker<br>
+                &bull; <strong>Fire Wisp</strong> (<code>de.rtard.wisp</code>) — native Android Nostr client
+              </div>
               <div class="soft"><strong>Repo URL:</strong><br>https://mptfire.github.io/fdroid-repo/fdroid/repo</div>
               <div class="soft"><strong>SHA-256 Fingerprint:</strong><br>6411 0F00 77CC 516A 1C21 1E60 DC1E BECA 08E9 880E 156B BCC5 DC98 B595 67DE 6B24</div>
               <p>

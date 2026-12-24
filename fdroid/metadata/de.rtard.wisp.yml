@@ -1,0 +1,19 @@
+Categories:
+  - Internet
+  - Social
+License: MIT
+AuthorName: mptfire
+SourceCode: https://github.com/mptfire/wisp
+IssueTracker: https://github.com/mptfire/wisp/issues
+Name: Fire Wisp
+Summary: Fast, privacy-focused native Android Nostr client.
+Description: |
+  Fire Wisp is a fast, minimal, privacy-focused native Android client for the
+  Nostr protocol built with Kotlin and Jetpack Compose.
+
+  Features:
+  * Intelligent relay routing and strong privacy defaults
+  * Encrypted DMs (NIP-17), groups & chat rooms (NIP-29)
+  * Feeds, hashtags, search, and live streams
+  * Clean Material 3 native experience
+AutoName: Fire Wisp
