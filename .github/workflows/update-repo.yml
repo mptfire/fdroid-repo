@@ -91,6 +91,11 @@ jobs:
           cp fdroid/metadata/de.mptfire.woofwoof.foss/en-US/icon.png fdroid/repo/icon.png
           curl -fsSL https://raw.githubusercontent.com/mptfire/wisp/release/v1.3.0-fork.1/app/src/main/res/drawable-nodpi/ic_wisp_logo.png \
             -o fdroid/metadata/de.rtard.wisp/en-US/icon.png || true
+          mkdir -p fdroid/metadata/de.rtard.wisp/en-US/phoneScreenshots
+          for shot in 01-home.png 02-live.png 03-arcade.png 04-notifications.png 05-profile.png 06-settings.png; do
+            curl -fsSL "https://raw.githubusercontent.com/mptfire/wisp/release/v1.3.0-fork.1/fastlane/metadata/android/en-US/images/phoneScreenshots/${shot}" \
+              -o "fdroid/metadata/de.rtard.wisp/en-US/phoneScreenshots/${shot}" || true
+          done
 
       - name: Decode signing keystore & write config.yml
         env:
