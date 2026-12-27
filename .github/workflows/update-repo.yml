@@ -89,7 +89,7 @@ jobs:
           curl -fsSL https://raw.githubusercontent.com/mptfire/woof-woof/main/fastlane/metadata/android/en-US/images/featureGraphic.png \
             -o fdroid/metadata/de.mptfire.woofwoof.foss/en-US/featureGraphic.png
           cp fdroid/metadata/de.mptfire.woofwoof.foss/en-US/icon.png fdroid/repo/icon.png
-          curl -fsSL https://raw.githubusercontent.com/mptfire/wisp/v1.3.16/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png \
+          curl -fsSL https://raw.githubusercontent.com/mptfire/wisp/release/v1.3.0-fork.1/app/src/main/res/drawable-nodpi/ic_wisp_logo.png \
             -o fdroid/metadata/de.rtard.wisp/en-US/icon.png || true
 
       - name: Decode signing keystore & write config.yml
@@ -103,11 +103,13 @@ jobs:
           chmod 600 fdroid/keystore.p12
           cat <<EOF > fdroid/config.yml
           repo_url: "$REPO_URL"
-          repo_name: "Woof Woof F-Droid Repo"
+          repo_name: "mptfire F-Droid Repo"
           repo_icon: "icon.png"
           repo_description: >-
-            Official self-hosted F-Droid repository for Woof Woof Offline — The App Checker
-            (de.mptfire.woofwoof.foss). 100% offline, GPL-3.0-only, zero INTERNET permission.
+            Official self-hosted F-Droid repository for open-source Android apps by mptfire,
+            including Fire Wisp (de.rtard.wisp) and Woof Woof Offline (de.mptfire.woofwoof.foss).
+            APKs retain their upstream release signing certificates for cross-compatibility with
+            GitHub Releases, Zapstore, and Obtainium.
           archive_older: 2
           keystore: keystore.p12
           keystorepass: "$FDROID_KEYSTORE_PASS"
@@ -136,7 +138,7 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width,initial-scale=1">
-            <title>Woof Woof — F-Droid Repo</title>
+            <title>mptfire — Self-Hosted F-Droid Repo</title>
             <style>
               body{margin:0;background:#F7F4FF;color:#18122B;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;padding:24px}
               .box{max-width:720px;margin:0 auto;background:#FFFFFF;padding:20px}
@@ -150,20 +152,21 @@ jobs:
           </head>
           <body>
             <div class="box">
-              <div><span class="tag">[ ZERO INTERNET ]</span><span class="tag">[ GPL-3.0 ]</span><span class="tag">[ SELF-HOSTED F-DROID ]</span></div>
-              <h1>&gt; WOOF WOOF F-DROID REPO</h1>
-              <p>Add this repository in F-Droid, Droid-ify, or Neo Store to install and auto-update apps by <strong>mptfire</strong>:</p>
+              <div><span class="tag">[ OPEN SOURCE ]</span><span class="tag">[ VERIFIED APKS ]</span><span class="tag">[ SELF-HOSTED F-DROID ]</span></div>
+              <h1>&gt; MPTFIRE F-DROID REPO</h1>
+              <p>Add this repository in F-Droid, Droid-ify, or Neo Store to install and auto-update Android apps by <strong>mptfire</strong>:</p>
               <div class="soft">
-                &bull; <strong>Woof Woof Offline</strong> (<code>de.mptfire.woofwoof.foss</code>) — offline app security checker<br>
-                &bull; <strong>Fire Wisp</strong> (<code>de.rtard.wisp</code>) — native Android Nostr client
+                &bull; <strong>Fire Wisp</strong> (<code>de.rtard.wisp</code>, MIT) — privacy-hardened native Android Nostr client with built-in Tor, offline translation, Lightning zaps &amp; sandboxed Arcade<br>
+                &bull; <strong>Woof Woof Offline</strong> (<code>de.mptfire.woofwoof.foss</code>, GPL-3.0-only) — 100% offline app security checker (zero INTERNET permission)
               </div>
               <div class="soft"><strong>Repo URL:</strong><br>https://mptfire.github.io/fdroid-repo/fdroid/repo</div>
               <div class="soft"><strong>SHA-256 Fingerprint:</strong><br>6411 0F00 77CC 516A 1C21 1E60 DC1E BECA 08E9 880E 156B BCC5 DC98 B595 67DE 6B24</div>
               <p>
                 <a class="btn" href="fdroidrepos://mptfire.github.io/fdroid-repo/fdroid/repo?fingerprint=64110F0077CC516A1C211E60DC1EBECA08E9880E156BBCC5DC98B59567DE6B24">[ + ADD TO F-DROID ]</a>
-                <a class="btn2" href="https://github.com/mptfire/woof-woof">[ SOURCE ]</a>
+                <a class="btn2" href="https://github.com/mptfire/wisp">[ FIRE WISP ]</a>
+                <a class="btn2" href="https://github.com/mptfire/woof-woof">[ WOOF WOOF ]</a>
               </p>
-              <p style="font-size:11px;color:#524672;margin-top:16px">APK signing cert matches GitHub Releases, Zapstore, and Obtainium (<code>b90af596…017aeb</code>).</p>
+              <p style="font-size:11px;color:#524672;margin-top:16px">APKs keep their original upstream release certificates (cross-compatible with GitHub Releases, Zapstore, and Obtainium): Fire Wisp <code>3b99014b…590256a</code> &middot; Woof Woof <code>b90af596…017aeb</code>.</p>
             </div>
           </body>
           </html>
