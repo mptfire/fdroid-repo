@@ -1,0 +1,18 @@
+Categories:
+  - Games
+License: MIT
+AuthorName: Fire Wisp
+WebSite: https://gamestr.firewisp.de/super-dogtoshi-kart/
+Name: Super Dogtoshi Kart
+Summary: Offline 60 Hz retro kart racer — Dogtoshi vs Catoshi on Lugano Circuit.
+Description: |
+  Super Dogtoshi Kart is a fast, 100% offline-first retro kart racer built by Fire Wisp.
+
+  Features:
+  * Dogtoshi vs Catoshi & 8 total racers across Light, Medium, and Heavy classes
+  * Lugano Circuit in vibrant Day and dark Moonlit Night (with high-beam headlights & glowing tail-lights)
+  * Normal & Mini (2x Speed) Kart Classes across Single Race, 2-Race Grand Prix Cup, Time Trial, Online 2P (Dogtoshi vs Catoshi), and Block Fort 21 Battle Mode
+  * 3 Oil Slicks, high-speed tyre skidmarks, static spin-out smoke clouds, 2 jump ramps, -25% slowdown strip, and Halving Shock pancake squashes
+  * Full USB/Bluetooth Gamepad, Portrait & Landscape Touch Controls, plus opt-in Dogtoshi FM live radio
+  * Opt-in NIP-55 player-signed kind:30762 Nostr leaderboard publishing (zero accounts, zero trackers)
+AutoName: Super Dogtoshi Kart

@@ -49,7 +49,8 @@ jobs:
         run: |
           mkdir -p fdroid/repo \
             fdroid/metadata/de.mptfire.woofwoof.foss/en-US \
-            fdroid/metadata/de.rtard.wisp/en-US
+            fdroid/metadata/de.rtard.wisp/en-US \
+            fdroid/metadata/de.firewisp.dogtoshikart/en-US/phoneScreenshots
           python3 - <<'PY'
           import urllib.request, json, os
 
@@ -96,6 +97,30 @@ jobs:
             curl -fsSL "https://raw.githubusercontent.com/mptfire/wisp/release/v1.3.0-fork.1/fastlane/metadata/android/en-US/images/phoneScreenshots/${shot}" \
               -o "fdroid/metadata/de.rtard.wisp/en-US/phoneScreenshots/${shot}" || true
           done
+          python3 - <<'PYSDK'
+          import hashlib, json, subprocess, urllib.request, os
+
+          base = "https://gamestr.firewisp.de/releases/super-dogtoshi-kart"
+          req = urllib.request.Request(f"{base}/latest.json", headers={"User-Agent": "mptfire-fdroid-repo"})
+          with urllib.request.urlopen(req) as r:
+              meta = json.load(r)
+          apk_name = meta["apk"]
+          dest = os.path.join("fdroid", "repo", apk_name)
+          print(f"[super-dogtoshi-kart] Downloading {apk_name}")
+          urllib.request.urlretrieve(f"{base}/{apk_name}", dest)
+          got_sha = hashlib.sha256(open(dest, "rb").read()).hexdigest()
+          assert got_sha == meta["sha256"], f"APK sha256 mismatch: {got_sha} != {meta['sha256']}"
+          pinned_cert = "3b99014bdceabeaa0575d8c6aac39150d6fdde78371140384789e0eb3590256a"
+          out = subprocess.check_output(["apksigner", "verify", "--print-certs", dest], text=True)
+          assert pinned_cert in out.lower(), f"Pinned Fire Wisp cert not found in apksigner output: {out}"
+          print(f"[super-dogtoshi-kart] Verified sha256={got_sha[:16]}... cert={pinned_cert[:16]}...")
+          PYSDK
+          curl -fsSL "https://gamestr.firewisp.de/releases/super-dogtoshi-kart/icon.png" \
+            -o fdroid/metadata/de.firewisp.dogtoshikart/en-US/icon.png
+          for shot in 01-lugano-day-pack.png 02-lugano-moonlit-night.png 03-mini-2x-speed.png 04-dogtoshi-vs-catoshi-roster.png 05-mobile-portrait-controls.png; do
+            curl -fsSL "https://gamestr.firewisp.de/releases/super-dogtoshi-kart/screenshots/${shot}" \
+              -o "fdroid/metadata/de.firewisp.dogtoshikart/en-US/phoneScreenshots/${shot}"
+          done
 
       - name: Decode signing keystore & write config.yml
         env:
@@ -112,7 +137,7 @@ jobs:
           repo_icon: "icon.png"
           repo_description: >-
             Official self-hosted F-Droid repository for open-source Android apps by mptfire,
-            including Fire Wisp (de.rtard.wisp) and Woof Woof Offline (de.mptfire.woofwoof.foss).
+            including Fire Wisp (de.rtard.wisp), Super Dogtoshi Kart (de.firewisp.dogtoshikart), and Woof Woof Offline (de.mptfire.woofwoof.foss).
             APKs retain their upstream release signing certificates for cross-compatibility with
             GitHub Releases, Zapstore, and Obtainium.
           archive_older: 2
@@ -162,7 +187,8 @@ jobs:
               <p>Add this repository in F-Droid, Droid-ify, or Neo Store to install and auto-update Android apps by <strong>mptfire</strong>:</p>
               <div class="soft">
                 &bull; <strong>Fire Wisp</strong> (<code>de.rtard.wisp</code>, MIT) — privacy-hardened native Android Nostr client with built-in Tor, offline translation, Lightning zaps &amp; sandboxed Arcade<br>
-                &bull; <strong>Woof Woof Offline</strong> (<code>de.mptfire.woofwoof.foss</code>, GPL-3.0-only) — 100% offline app security checker (zero INTERNET permission)
+                &bull; <strong>Woof Woof Offline</strong> (<code>de.mptfire.woofwoof.foss</code>, GPL-3.0-only) — 100% offline app security checker (zero INTERNET permission)<br>
+                &bull; <strong>Super Dogtoshi Kart</strong> (<code>de.firewisp.dogtoshikart</code>, MIT, Games) — offline 60 Hz retro kart racer (Dogtoshi vs Catoshi, Lugano Day &amp; Moonlit Night, Mini 2x Class, Online 2P)
               </div>
               <div class="soft"><strong>Repo URL:</strong><br>https://mptfire.github.io/fdroid-repo/fdroid/repo</div>
               <div class="soft"><strong>SHA-256 Fingerprint:</strong><br>6411 0F00 77CC 516A 1C21 1E60 DC1E BECA 08E9 880E 156B BCC5 DC98 B595 67DE 6B24</div>
