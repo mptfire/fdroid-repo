@@ -1,0 +1,22 @@
+Categories:
+  - Internet
+  - Social
+License: MIT
+AuthorName: mptfire
+WebSite: https://picard.mptfire.de
+SourceCode: https://github.com/mptfire/picard
+IssueTracker: https://github.com/mptfire/picard/issues
+Name: Picard
+Summary: A launcher for Nostr napps that plug into each other, built on Verdana.
+Description: |
+  Picard is a launcher for Nostr napps — small, single-purpose apps written in
+  HTML or WASM that run in isolated native windows and pass actions to one
+  another across your session.
+
+  Features:
+  * Material 3 navigation shell with Light and Dark Picard crimson themes
+  * Signer-named approval prompts (Once, Session, or Always) with NIP-55 local signer support
+  * Home folders for napp bundles plus built-in Firewisp Starter Pack (15 Firewisp Arcade games, Firewisp Live, and Dogtoshi FM)
+  * Bounded offline SVG/WebP icon rendering and SSRF-guarded remote fetches
+  * Zero trackers and zero Google dependency metadata block (MIT open source, built on Verdana)
+AutoName: Picard

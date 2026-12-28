@@ -43,13 +43,14 @@ jobs:
           sudo apt-get install -y -qq apksigner aapt imagemagick
           pip install --quiet fdroidserver
 
-      - name: Fetch latest APKs & icons (Woof Woof + Fire Wisp)
+      - name: Fetch latest APKs & icons (Woof Woof + Fire Wisp + Picard + Super Dogtoshi Kart)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p fdroid/repo \
             fdroid/metadata/de.mptfire.woofwoof.foss/en-US \
             fdroid/metadata/de.rtard.wisp/en-US \
+            fdroid/metadata/com.picard.app/en-US/phoneScreenshots \
             fdroid/metadata/de.firewisp.dogtoshikart/en-US/phoneScreenshots
           python3 - <<'PY'
           import urllib.request, json, os
@@ -84,7 +85,24 @@ jobs:
 
           fetch_apks("mptfire/woof-woof", "woof-woof-offline-", max_rels=2)
           fetch_apks("mptfire/wisp", "wisp-", max_rels=2)
+          fetch_apks("mptfire/picard", "picard-v", max_rels=2)
           PY
+          python3 - <<'PYPICARD'
+          import glob, subprocess
+          pinned = "bf12946c5604b76b6e4bea04617e9a73bc22bab5771fc66c38694da6b60f7a38"
+          apks = glob.glob("fdroid/repo/picard-v*.apk")
+          assert apks, "No picard-v*.apk downloaded!"
+          for apk in apks:
+              out = subprocess.check_output(["apksigner", "verify", "--print-certs", apk], text=True)
+              assert pinned in out.lower(), f"Pinned Picard cert not found in {apk}: {out}"
+              print(f"[picard] Verified {apk} cert={pinned[:16]}...")
+          PYPICARD
+          curl -fsSL https://raw.githubusercontent.com/mptfire/picard/main/brand/picard/png/mark.png \
+            -o fdroid/metadata/com.picard.app/en-US/icon.png
+          for shot in 1.png 2.png 3.png; do
+            curl -fsSL "https://raw.githubusercontent.com/mptfire/picard/main/screenshots/${shot}" \
+              -o "fdroid/metadata/com.picard.app/en-US/phoneScreenshots/${shot}"
+          done
           curl -fsSL https://raw.githubusercontent.com/mptfire/woof-woof/main/fastlane/metadata/android/en-US/images/icon.png \
             -o fdroid/metadata/de.mptfire.woofwoof.foss/en-US/icon.png
           curl -fsSL https://raw.githubusercontent.com/mptfire/woof-woof/main/fastlane/metadata/android/en-US/images/featureGraphic.png \
@@ -137,7 +155,7 @@ jobs:
           repo_icon: "icon.png"
           repo_description: >-
             Official self-hosted F-Droid repository for open-source Android apps by mptfire,
-            including Fire Wisp (de.rtard.wisp), Super Dogtoshi Kart (de.firewisp.dogtoshikart), and Woof Woof Offline (de.mptfire.woofwoof.foss).
+            including Fire Wisp (de.rtard.wisp), Picard (com.picard.app), Super Dogtoshi Kart (de.firewisp.dogtoshikart), and Woof Woof Offline (de.mptfire.woofwoof.foss).
             APKs retain their upstream release signing certificates for cross-compatibility with
             GitHub Releases, Zapstore, and Obtainium.
           archive_older: 2
@@ -187,6 +205,7 @@ jobs:
               <p>Add this repository in F-Droid, Droid-ify, or Neo Store to install and auto-update Android apps by <strong>mptfire</strong>:</p>
               <div class="soft">
                 &bull; <strong>Fire Wisp</strong> (<code>de.rtard.wisp</code>, MIT) — privacy-hardened native Android Nostr client with built-in Tor, offline translation, Lightning zaps &amp; sandboxed Arcade<br>
+                &bull; <strong>Picard</strong> (<code>com.picard.app</code>, MIT) — launcher for Nostr napps with isolated windows, signer-named approvals, Firewisp Arcade, Live &amp; Dogtoshi FM<br>
                 &bull; <strong>Woof Woof Offline</strong> (<code>de.mptfire.woofwoof.foss</code>, GPL-3.0-only) — 100% offline app security checker (zero INTERNET permission)<br>
                 &bull; <strong>Super Dogtoshi Kart</strong> (<code>de.firewisp.dogtoshikart</code>, MIT, Games) — offline 60 Hz retro kart racer (Dogtoshi vs Catoshi, Lugano Day &amp; Moonlit Night, Mini 2x Class, Online 2P)
               </div>
@@ -195,9 +214,10 @@ jobs:
               <p>
                 <a class="btn" href="fdroidrepos://mptfire.github.io/fdroid-repo/fdroid/repo?fingerprint=64110F0077CC516A1C211E60DC1EBECA08E9880E156BBCC5DC98B59567DE6B24">[ + ADD TO F-DROID ]</a>
                 <a class="btn2" href="https://github.com/mptfire/wisp">[ FIRE WISP ]</a>
+                <a class="btn2" href="https://github.com/mptfire/picard">[ PICARD ]</a>
                 <a class="btn2" href="https://github.com/mptfire/woof-woof">[ WOOF WOOF ]</a>
               </p>
-              <p style="font-size:11px;color:#524672;margin-top:16px">APKs keep their original upstream release certificates (cross-compatible with GitHub Releases, Zapstore, and Obtainium): Fire Wisp <code>3b99014b…590256a</code> &middot; Woof Woof <code>b90af596…017aeb</code>.</p>
+              <p style="font-size:11px;color:#524672;margin-top:16px">APKs keep their original upstream release certificates (cross-compatible with GitHub Releases, Zapstore, and Obtainium): Fire Wisp <code>3b99014b…590256a</code> &middot; Picard <code>bf12946c…60f7a38</code> &middot; Woof Woof <code>b90af596…017aeb</code>.</p>
             </div>
           </body>
           </html>
